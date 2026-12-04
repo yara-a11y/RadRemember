@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RadReminder (مُذكّر الأشعة)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f9fa;--surf:#fff;--ink:#0d2b33;--mute:#53696f;--line:#d5e1e5;--teal:#0f6f7c;--deep:#0a4a54;--mint:#dcf0f2;--amb:#f0b04f;--onteal:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a1f;--surf:#112830;--ink:#e8f2f4;--mute:#9bb2b9;--line:#24424b;--teal:#4cc3d1;--deep:#8fdde6;--mint:#12363d;--onteal:#06262c}}
+:root[data-theme="dark"]{--bg:#0a1a1f;--surf:#112830;--ink:#e8f2f4;--mute:#9bb2b9;--line:#24424b;--teal:#4cc3d1;--deep:#8fdde6;--mint:#12363d;--onteal:#06262c}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--mute);letter-spacing:.6px;line-height:1.2}
+.links{display:flex;gap:22px;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--teal)}
+@media (max-width:760px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;font-weight:700;font-size:16px;border:1.5px solid var(--teal);color:var(--teal);min-height:48px}
+.btn.p{background:var(--teal);color:var(--onteal)}
+.btn:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+.hero{padding:56px 0 40px;background:radial-gradient(900px 400px at 85% -10%,var(--mint),transparent 70%)}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media (max-width:860px){.hero .w{grid-template-columns:1fr}}
+.eyebrow{display:inline-block;padding:4px 14px;border-radius:99px;background:var(--mint);color:var(--deep);font-weight:700;font-size:14px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.25;margin:16px 0;font-weight:700;letter-spacing:-.3px}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{color:var(--mute);font-size:19px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.stage{position:relative;min-height:430px;display:flex;justify-content:center}
+.phone{width:278px;border:8px solid var(--ink);border-radius:38px;background:var(--bg);padding:16px 14px;box-shadow:0 24px 50px -20px rgba(8,40,48,.45)}
+.phone .hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:12px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px}
+.chip{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700;background:var(--mint);color:var(--deep)}
+.chip.a{background:#fbe9cc;color:#7a4500}.chip.g{background:#d9f0e3;color:#17653b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.a{background:#3b2d12;color:#f0b04f}:root:not([data-theme="light"]) .chip.g{background:#173a29;color:#6fd49c}}
+.phone .card{padding:14px;font-size:14px;line-height:1.6}
+.phone h3{margin:8px 0 0;font-size:18px}
+.mini{list-style:none;margin:10px 0;padding:0;font-size:13px;color:var(--mute)}
+.mini li{padding-inline-start:20px;position:relative}
+.mini li::before{content:"\2713";position:absolute;inset-inline-start:0;color:var(--teal);font-weight:700}
+.fake{display:block;text-align:center;border-radius:10px;padding:8px;font-weight:700;font-size:14px;margin-top:6px;border:1.5px solid var(--teal);color:var(--teal)}
+.fake.p{background:var(--teal);color:var(--onteal)}
+.float{position:absolute;inset-inline-start:-6px;bottom:18px;width:236px;box-shadow:0 18px 40px -18px rgba(8,40,48,.5);font-size:14px;line-height:1.6;padding:14px}
+.float b{display:block;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:4px 0}
+@media (max-width:500px){.float{inset-inline-start:0;width:210px}}
+.strip{border-block:1px solid var(--line);background:var(--surf)}
+.strip .w{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;padding-block:16px;color:var(--mute);font-weight:500;font-size:15px}
+section{padding:72px 0}
+.k{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:1.2px}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.3;margin:6px 0 12px}
+.sub{color:var(--mute);max-width:42em;margin:0 0 34px}
+.g3,.g4,.g6{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ic{width:46px;height:46px;border-radius:14px;background:var(--mint);color:var(--teal);display:grid;place-items:center;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.alt{background:var(--surf);border-block:1px solid var(--line)}
+.alt .card{background:var(--bg)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surf)}
+ol.steps li::before{content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--teal);color:var(--onteal);font-weight:700;display:grid;place-items:center}
+.ex{display:flex;gap:14px;align-items:flex-start}
+.ex .ic{flex:none;margin:0}
+.band{background:var(--deep);color:#fff;border-radius:24px;padding:44px 28px;text-align:center}
+:root[data-theme="dark"] .band{color:#06262c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band{color:#06262c}}
+.band h2{margin-top:0}
+.band .btn{background:var(--amb);border-color:var(--amb);color:#2b1a00;margin-top:10px}
+footer{padding:36px 0 48px;color:var(--mute);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#0f6f7c"/><circle cx="60" cy="62" r="32" fill="none" stroke="#fff" stroke-width="9"/><path d="M60 62V44M60 62l13 8" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="92" cy="30" r="11" fill="#f0b04f"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M5 7h.01M5 12h.01M5 17h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M9 4v10c0 2-1.5 3-3.5 3S2 15.5 2.5 12 5 5 9 4zM15 4v10c0 2 1.5 3 3.5 3s3.5-1.5 3-5S19 5 15 4zM12 4v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-ct" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-mri" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><ellipse cx="12" cy="11" rx="2.5" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="i-us" viewBox="0 0 24 24"><path d="M8 3h8v7l-2 3h-4l-2-3zM7 17q5 3 10 0M9 21q3 1.5 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mam" viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 0-4 4c0 3 4 6 4 6s4-3 4-6a4 4 0 0 0-4-4zM10 13l-3 8 5-3 5 3-3-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bone" viewBox="0 0 24 24"><path d="M8 16L16 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="15" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="9" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</defs></svg>
+
+<nav><div class="w">
+<a class="brand" href="#top" aria-label="RadReminder"><svg width="36" height="36" aria-hidden="true"><use href="#logo"/></svg><span>RadReminder<small>مُذكّر الأشعة</small></span></a>
+<div class="links"><a href="#problem">The problem</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#exams">Exams</a></div>
+<a class="btn p" href="https://peat-answer-kqbxk.ship.place/" target="_blank" rel="noopener">Try the demo</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+<div>
+<span class="eyebrow">Smart radiology appointment management</span>
+<h1>Every cancelled slot, <em>filled by the right patient</em></h1>
+<p class="lead">RadReminder reminds patients of their appointments and sends preparation instructions. When a slot is cancelled, it instantly offers it to the best-matching patient on the waiting list.</p>
+<div class="cta"><a class="btn p" href="https://peat-answer-kqbxk.ship.place/" target="_blank" rel="noopener">See it in action</a><a class="btn" href="#how">How it works</a></div>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="phone"><div class="hd"><svg width="22" height="22"><use href="#logo"/></svg>RadReminder</div>
+<div class="card"><span class="chip">Reminder</span><h3>MRI Knee</h3><div>Thursday · 10:00 AM</div>
+<ul class="mini"><li>Remove all metal items</li><li>Arrive 30 minutes early</li></ul>
+<span class="fake p">Confirm attendance</span><span class="fake">Reschedule</span></div></div>
+<div class="card float"><b>Slot just opened</b><div class="row"><span>Omar B. · 21 days</span><span class="chip a">Offered</span></div><div class="row"><span>Hassan A. · 9 days</span><span class="chip">Waiting</span></div></div>
+</div>
+</div></header>
+
+<div class="strip"><div class="w"><span>X-ray</span><span>CT scan</span><span>MRI</span><span>Ultrasound</span><span>Mammography</span><span>Bone density</span></div></div>
+
+<section id="problem"><div class="w">
+<div class="k">THE PROBLEM</div><h2>Empty slots, patients waiting</h2>
+<p class="sub">Radiology departments struggle to manage appointments and cancellations, which affects patients, radiographers, receptionists and department managers.</p>
+<div class="g3">
+<div class="card"><h3>Missed appointments</h3><p>Patients forget their exam or do not show up, wasting machine and staff time.</p></div>
+<div class="card"><h3>Late cancellations</h3><p>Cancelling shortly before the exam leaves a gap that is hard to fill.</p></div>
+<div class="card"><h3>Long waiting lists</h3><p>Other patients could have used the slot, but are not told in time.</p></div>
+</div></div></section>
+
+<section id="features" class="alt"><div class="w">
+<div class="k">FEATURES</div><h2>Everything the department needs in one place</h2>
+<p class="sub">A patient app and a radiologist dashboard, both connected to the department schedule.</p>
+<div class="g4">
+<div class="card"><div class="ic"><svg width="24" height="24"><use href="#i-bell"/></svg></div><h3>Automatic reminders</h3><p>A notification before the exam with preparation steps for each exam type.</p></div>
+<div class="card"><div class="ic"><svg width="24" height="24"><use href="#i-check"/></svg></div><h3>Confirm, cancel, reschedule</h3><p>Patients reply with one tap from their phone.</p></div>
+<div class="card"><div class="ic"><svg width="24" height="24"><use href="#i-list"/></svg></div><h3>Smart waiting list</h3><p>Picks the patient with the same exam type and longest wait, and moves on if they decline.</p></div>
+<div class="card"><div class="ic"><svg width="24" height="24"><use href="#i-chart"/></svg></div><h3>Radiologist dashboard</h3><p>Track confirmed, cancelled, open and refilled slots in real time.</p></div>
+</div></div></section>
+
+<section id="how"><div class="w">
+<div class="k">HOW IT WORKS</div><h2>From reminder to refilled slot</h2>
+<p class="sub">Example: an MRI appointment on Thursday at 10:00.</p>
+<ol class="steps">
+<li><div><b>Reminder arrives</b><br>With preparation steps before the exam.</div></li>
+<li><div><b>Patient replies</b><br>Confirms, cancels or asks to reschedule.</div></li>
+<li><div><b>System spots the gap</b><br>The slot becomes open.</div></li>
+<li><div><b>Offer to the best match</b><br>From the waiting list by exam type and wait time.</div></li>
+<li><div><b>Accept or move on</b><br>If the patient declines, the offer passes on automatically.</div></li>
+<li><div><b>Dashboard updates</b><br>The radiologist sees the result instantly.</div></li>
+</ol></div></section>
+
+<section id="exams" class="alt"><div class="w">
+<div class="k">EXAMS</div><h2>Different preparation for every exam</h2>
+<p class="sub">Each appointment comes with the right preparation checklist for that exam.</p>
+<div class="g6">
+<div class="card ex"><div class="ic"><svg width="24" height="24"><use href="#i-x"/></svg></div><div><h3>X-ray</h3><p>Remove metal and wear comfortable clothes.</p></div></div>
+<div class="card ex"><div class="ic"><svg width="24" height="24"><use href="#i-ct"/></svg></div><div><h3>CT scan</h3><p>Fasting before the exam when contrast is ordered.</p></div></div>
+<div class="card ex"><div class="ic"><svg width="24" height="24"><use href="#i-mri"/></svg></div><div><h3>MRI</h3><p>Remove all metal and report any implanted devices.</p></div></div>
+<div class="card ex"><div class="ic"><svg width="24" height="24"><use href="#i-us"/></svg></div><div><h3>Ultrasound</h3><p>Drinking water or fasting, depending on the exam.</p></div></div>
+<div class="card ex"><div class="ic"><svg width="24" height="24"><use href="#i-mam"/></svg></div><div><h3>Mammography</h3><p>No deodorant or powder on exam day.</p></div></div>
+<div class="card ex"><div class="ic"><svg width="24" height="24"><use href="#i-bone"/></svg></div><div><h3>Bone density</h3><p>No calcium supplements for 24 hours before.</p></div></div>
+</div></div></section>
+
+<section><div class="w">
+<div class="k">MANAGEMENT FUNCTIONS</div><h2>Supports planning, organizing and controlling</h2><p class="sub"></p>
+<div class="g3">
+<div class="card"><div class="ic"><svg width="24" height="24"><use href="#i-cal"/></svg></div><h3>Planning</h3><p>Organizing appointment schedules and available slots.</p></div>
+<div class="card"><div class="ic"><svg width="24" height="24"><use href="#i-list"/></svg></div><h3>Organizing</h3><p>Managing patient appointments and reallocating cancelled slots.</p></div>
+<div class="card"><div class="ic"><svg width="24" height="24"><use href="#i-chart"/></svg></div><h3>Controlling</h3><p>Monitoring missed appointments, cancellation rates and department performance.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w"><div class="band">
+<h2>Watch the full scenario</h2>
+<p style="max-width:34em;margin:0 auto 12px;opacity:.9">Cancel an appointment and watch it get offered to the next patient while the radiologist dashboard updates.</p>
+<a class="btn" href="https://peat-answer-kqbxk.ship.place/" target="_blank" rel="noopener">Open the live demo</a>
+</div></div></section>
+
+<footer><div class="w"><a class="brand" href="#top"><svg width="30" height="30" aria-hidden="true"><use href="#logo"/></svg><span>RadReminder<small>مُذكّر الأشعة</small></span></a>
+<span>An academic project and prototype, not a clinical system ready for use.</span></div></footer>
+</body>
+</html>
